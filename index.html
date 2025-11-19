@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>温暖提示语动态展示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #f0f0f0;
+            overflow: hidden;
+            height: 100vh;
+        }
+        .note {
+            position: fixed;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-family: "微软雅黑", sans-serif;
+            font-size: 16px;
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+        @keyframes fadeIn {
+            to { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // 温馨提示语列表（29条）
+        const notes = [
+            "时间会治愈一切",
+            "记得吃早饭",
+            "多喝水，身体好",
+            "今天也要开心呀",
+            "累了就歇会儿",
+            "你真的很棒",
+            "慢慢来，不着急",
+            "保持微笑，好运会来",
+            "多和家人聊聊天",
+            "学习使你进步",
+            "运动一下，活力满满",
+            "别熬夜，早点休息",
+            "帮助别人，快乐自己",
+            "生活需要仪式感",
+            "珍惜当下的每一刻",
+            "失败是成功的铺垫",
+            "用心感受生活的美好",
+            "善待自己，温柔生活",
+            "朋友是人生的财富",
+            "保持好奇心，探索世界",
+            "学会拒绝，取悦自己",
+            "每一次努力都不会白费",
+            "天气变化，注意保暖",
+            "简单的幸福最珍贵",
+            "勇敢做自己，无需讨好",
+            "读书能治愈迷茫",
+            "耐心等待，好事将近",
+            "原谅他人，放过自己",
+            "今天的你也在闪闪发光"
+        ];
+
+        // 背景颜色列表（10种柔和颜色）
+        const colors = [
+            "lightpink", "blue", "lightgreen", "yellow", "coral",
+            "lavender", "peachpuff", "mediumpurple", "palegreen", "orange"
+        ];
+
+        // 生成指定范围内的随机整数
+        function getRandom(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        // 创建提示语元素
+        function createNote() {
+            const note = document.createElement("div");
+            note.className = "note";
+            // 随机选择提示语和背景色
+            note.textContent = notes[getRandom(0, notes.length - 1)];
+            note.style.backgroundColor = colors[getRandom(0, colors.length - 1)];
+            // 随机位置（避免超出屏幕）
+            note.style.left = getRandom(10, 80) + "vw";
+            note.style.top = getRandom(10, 80) + "vh";
+            // 添加到页面
+            document.body.appendChild(note);
+            // 3秒后开始淡入消失，500毫秒后移除
+            setTimeout(() => {
+                note.style.opacity = 0;
+                note.style.transition = "opacity 0.5s";
+                setTimeout(() => {
+                    document.body.removeChild(note);
+                }, 500);
+            }, 3000);
+        }
+
+        // 每500毫秒创建一个新提示语
+        setInterval(createNote, 300);
+    </script>
+</body>
+</html>
